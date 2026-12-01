@@ -1,1 +1,87 @@
+/* Estilos EXTRAS usados apenas pelas telas novas (listas e filtros).
+   Seguem as mesmas cores do style.css, que permanece sem alterações. */
 
+.tabela-wrapper {
+    overflow-x: auto;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela th {
+    background: #1f4e79;
+    color: white;
+    text-align: left;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.tabela td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.tabela tbody tr:hover td {
+    background: #f5f7fa;
+}
+
+.col-acoes {
+    white-space: nowrap;
+}
+
+.link-acao {
+    color: #1f4e79;
+    font-weight: bold;
+    text-decoration: none;
+    margin-right: 14px;
+}
+
+.link-acao:hover {
+    text-decoration: underline;
+}
+
+.form-inline {
+    display: inline;
+}
+
+.btn-link-perigo {
+    background: none;
+    border: none;
+    color: #c0392b;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.btn-link-perigo:hover {
+    text-decoration: underline;
+}
+
+.filtros {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filtros .campo {
+    min-width: 220px;
+}
+
+.mensagem-erro {
+    border-left-color: #c0392b;
+    background: #fdecea;
+    color: #7a1f16;
+}
+
+.mensagem-ok {
+    border-left-color: #27ae60;
+    background: #eafaf1;
+    color: #155724;
+}
