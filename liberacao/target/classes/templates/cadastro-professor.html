@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro do Professor</title>
+
+    <link rel="stylesheet" href="style.css" th:href="@{/style.css}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" th:href="@{/}" class="btn-voltar">
+            ← Voltar para o menu
+        </a>
+
+        <header class="topo">
+            <h1>Cadastro do Professor</h1>
+            <p>Cadastro dos professores responsáveis pelas autorizações</p>
+        </header>
+
+        <main class="card">
+
+            <div class="card-header">
+                <h2>Dados do Professor</h2>
+                <p>Informe os dados do professor.</p>
+            </div>
+
+            <div class="informacao" th:if="${erro}" th:text="${erro}" style="border-left-color:#c0392b;background:#fdecea;color:#7a1f16;"></div>
+
+            <form id="formProfessor" th:action="@{/professores/salvar}" th:object="${professor}" method="post">
+
+                <input type="hidden" th:field="*{id}" th:if="${professor.id != null}">
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="idProfessor">
+                            ID do professor
+                        </label>
+
+                        <input
+                            type="text"
+                            id="idProfessor" th:field="*{codigo}"
+                            placeholder="Ex.: PROF001"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="nomeProfessor">
+                            Nome completo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nomeProfessor" th:field="*{nome}"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="disciplina">
+                            Disciplina
+                        </label>
+
+                        <input
+                            type="text"
+                            id="disciplina" th:field="*{disciplina}"
+                            placeholder="Ex.: Matemática"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="turmaProfessor">
+                            Turma
+                        </label>
+
+                        <input
+                            type="text"
+                            id="turmaProfessor"
+                            th:field="*{turma}"
+                            list="listaTurmas"
+                            placeholder="Ex.: 8º Ano A"
+                        >
+                        <datalist id="listaTurmas">
+                            <option th:each="tm : ${turmas}" th:value="${tm.nome}"></option>
+                        </datalist>
+                    </div>
+
+                    <div class="campo">
+                        <label for="departamentoProfessor">
+                            Departamento
+                        </label>
+
+                        <select id="departamentoProfessor" th:field="*{departamentoId}">
+                            <option value="">Selecione o departamento</option>
+                            <option th:each="d : ${departamentos}" th:value="${d.id}" th:text="${d.nome}"></option>
+                        </select>
+                    </div>
+
+                    <div class="campo campo-grande">
+                        <label for="emailProfessor">
+                            E-mail
+                        </label>
+
+                        <input
+                            type="email"
+                            id="emailProfessor" th:field="*{email}"
+                            placeholder="professor@email.com"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="acoes">
+
+                    <a href="index.html" th:href="@{/professores}" class="btn-secundario">
+                        Cancelar
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn-principal">
+                        Cadastrar professor
+                    </button>
+
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+
+</body>
+
+</html>

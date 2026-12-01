@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro do Porteiro</title>
+
+    <link rel="stylesheet" href="style.css" th:href="@{/style.css}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" th:href="@{/}" class="btn-voltar">
+            ← Voltar para o menu
+        </a>
+
+        <header class="topo">
+            <h1>Cadastro do Porteiro</h1>
+            <p>Cadastro do responsável pelo controle da saída</p>
+        </header>
+
+        <main class="card">
+
+            <div class="card-header">
+                <h2>Dados do Porteiro</h2>
+                <p>Informe os dados do funcionário responsável pela portaria.</p>
+            </div>
+
+            <div class="informacao" th:if="${erro}" th:text="${erro}" style="border-left-color:#c0392b;background:#fdecea;color:#7a1f16;"></div>
+
+            <form id="formPorteiro" th:action="@{/porteiros/salvar}" th:object="${porteiro}" method="post">
+
+                <input type="hidden" th:field="*{id}" th:if="${porteiro.id != null}">
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="idPorteiro">
+                            ID do porteiro
+                        </label>
+
+                        <input
+                            type="text"
+                            id="idPorteiro" th:field="*{codigo}"
+                            placeholder="Ex.: POR001"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="nomePorteiro">
+                            Nome completo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nomePorteiro" th:field="*{nome}"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="cargoPorteiro">
+                            Cargo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="cargoPorteiro"
+                            value="Porteiro"
+                            readonly
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefonePorteiro">
+                            Telefone
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="telefonePorteiro" th:field="*{telefone}"
+                            placeholder="(00) 00000-0000"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="acoes">
+
+                    <a href="index.html" th:href="@{/porteiros}" class="btn-secundario">
+                        Cancelar
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn-principal">
+                        Cadastrar porteiro
+                    </button>
+
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+
+</body>
+
+</html>

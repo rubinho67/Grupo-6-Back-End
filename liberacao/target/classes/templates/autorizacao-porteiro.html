@@ -1,1 +1,147 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autorização do Porteiro</title>
+    <link rel="stylesheet" href="style.css" th:href="@{/style.css}">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Botão de voltar -->
+        <a href="Index.html" th:href="@{/porteiro/saidas}" class="btn-voltar">
+            ← Voltar para a lista
+        </a>
+
+        <!-- Cabeçalho -->
+        <header class="topo">
+            <h1>Autorização de Saída</h1>
+            <p>Conferência final realizada pelo porteiro</p>
+        </header>
+
+        <main class="card">
+
+            <!-- Título da conferência -->
+            <div class="card-header">
+                <h2>Conferência da Liberação</h2>
+                <p>Verifique os dados antes de liberar a saída do aluno.</p>
+            </div>
+
+            <div class="informacao" th:if="${erro}" th:text="${erro}" style="border-left-color:#c0392b;background:#fdecea;color:#7a1f16;"></div>
+
+            <!-- Informações do documento -->
+            <div class="documento">
+                <h3 th:text="'Documento nº ' + ${liberacao.numero}">Documento nº DL-0001</h3>
+
+                <div class="documento-linha">
+                    <strong>Aluno:</strong>
+                    <span th:text="${liberacao.destinatario}">João da Silva</span>
+                </div>
+
+                <div class="documento-linha" th:if="${liberacao.aluno != null}">
+                    <strong>Matrícula:</strong>
+                    <span th:text="${liberacao.aluno?.matricula}">202600123</span>
+                </div>
+
+                <div class="documento-linha">
+                    <strong>Turma:</strong>
+                    <span th:text="${liberacao.turma.nome}">8º Ano A</span>
+                </div>
+
+                <div class="documento-linha">
+                    <strong>Professor:</strong>
+                    <span th:text="${liberacao.nomeProfessorResponsavel}">Prof. Carlos Mendes</span>
+                </div>
+
+                <div class="documento-linha" th:if="${!aulasTexto.isEmpty()}">
+                    <strong>Aulas afetadas:</strong>
+                    <span th:text="${#strings.listJoin(aulasTexto, ' | ')}">10:00-10:50 · Matemática</span>
+                </div>
+
+                <div class="documento-linha" th:if="${liberacao.horarioSaida != null}">
+                    <strong>Horário de saída:</strong>
+                    <span th:text="${#temporals.format(liberacao.horarioSaida, 'HH:mm')}">10:00</span>
+                </div>
+
+                <div class="documento-linha">
+                    <strong>Autorização do professor:</strong>
+                    <span class="status autorizado"
+                          th:class="'status ' + ${liberacao.autorizacaoProfessorCss}"
+                          th:text="${liberacao.autorizacaoProfessorRotulo}">
+                        AUTORIZADO
+                    </span>
+                </div>
+
+                <div class="documento-linha">
+                    <strong>Status da saída:</strong>
+                    <span id="statusSaida" class="status pendente"
+                          th:class="'status ' + ${liberacao.saidaCss}"
+                          th:text="${liberacao.saidaRotulo}">
+                        AGUARDANDO
+                    </span>
+                </div>
+            </div>
+
+            <form method="post" th:if="${liberacao.aguardandoPorteiro}">
+
+            <!-- Confirmações do porteiro -->
+            <div class="confirmacao">
+
+                <div class="campo" style="margin-bottom: 15px;">
+                    <label for="porteiroId" style="font-weight: bold; margin-bottom: 7px;">Porteiro responsável</label>
+                    <select id="porteiroId" name="porteiroId" style="padding: 12px; border: 1px solid #ccc; border-radius: 7px; font-size: 15px;">
+                        <option value="">Selecione o porteiro</option>
+                        <option th:each="p : ${porteiros}" th:value="${p.id}" th:text="${p.nome} + ' - ' + ${p.codigo}"></option>
+                    </select>
+                </div>
+
+                <div class="check">
+                    <input type="checkbox" id="confirmacaoDocumento" name="confirmacaoDocumento">
+                    <label for="confirmacaoDocumento">
+                        Confirmei o documento de liberação.
+                    </label>
+                </div>
+
+                <div class="check">
+                    <input type="checkbox" id="confirmacaoProfessor" name="confirmacaoProfessor">
+                    <label for="confirmacaoProfessor">
+                        Confirmei a autorização do professor.
+                    </label>
+                </div>
+
+            </div>
+
+            <!-- Botões de ação -->
+            <div class="acoes">
+                <button type="submit"
+                        class="btn-recusar"
+                        formnovalidate
+                        th:formaction="@{/liberacoes/{id}/porteiro/negar(id=${liberacao.id})}">
+                    Não liberar
+                </button>
+
+                <button type="submit"
+                        class="btn-principal"
+                        th:formaction="@{/liberacoes/{id}/porteiro/autorizar(id=${liberacao.id})}">
+                    Autorizar saída
+                </button>
+            </div>
+
+            </form>
+
+            <div class="informacao" th:unless="${liberacao.aguardandoPorteiro}">
+                <strong>Situação:</strong>
+                <span th:text="${liberacao.saidaRotulo}">AGUARDANDO</span>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+
+</body>
+</html>

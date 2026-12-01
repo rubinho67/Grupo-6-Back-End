@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Departamento</title>
+
+    <link rel="stylesheet" href="style.css" th:href="@{/style.css}">
+    <link rel="stylesheet" href="listas.css" th:href="@{/listas.css}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" th:href="@{/}" class="btn-voltar">
+            ← Voltar para o menu
+        </a>
+
+        <header class="topo">
+            <h1>Cadastro de Departamento</h1>
+            <p>Departamento responsável por um ou mais cursos</p>
+        </header>
+
+        <main class="card">
+
+            <div class="card-header">
+                <h2>Dados do Departamento</h2>
+                <p>Informe os dados do departamento.</p>
+            </div>
+
+            <div class="informacao mensagem-erro" th:if="${erro}" th:text="${erro}"></div>
+
+            <form id="formDepartamento" th:action="@{/departamentos/salvar}" th:object="${departamento}" method="post">
+
+                <input type="hidden" th:field="*{id}" th:if="${departamento.id != null}">
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" th:field="*{nome}" placeholder="Ex.: Departamento de Informática" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="sigla">Sigla</label>
+                        <input type="text" id="sigla" th:field="*{sigla}" placeholder="Ex.: DEINF">
+                    </div>
+
+
+                </div>
+
+                <div class="acoes">
+
+                    <a href="index.html" th:href="@{/departamentos}" class="btn-secundario">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn-principal">
+                        Salvar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
