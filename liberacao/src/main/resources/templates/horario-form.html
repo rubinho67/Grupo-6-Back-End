@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Horário</title>
+
+    <link rel="stylesheet" href="style.css" th:href="@{/style.css}">
+    <link rel="stylesheet" href="listas.css" th:href="@{/listas.css}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" th:href="@{/}" class="btn-voltar">
+            ← Voltar para o menu
+        </a>
+
+        <header class="topo">
+            <h1>Cadastro de Horário</h1>
+            <p>Grade de aulas de cada turma</p>
+        </header>
+
+        <main class="card">
+
+            <div class="card-header">
+                <h2>Dados do Horário</h2>
+                <p>Cada linha é uma aula. O sistema usa a grade para descobrir o professor da turma na hora da saída.</p>
+            </div>
+
+            <div class="informacao mensagem-erro" th:if="${erro}" th:text="${erro}"></div>
+
+            <form id="formHorario" th:action="@{/horarios/salvar}" th:object="${horario}" method="post">
+
+                <input type="hidden" th:field="*{id}" th:if="${horario.id != null}">
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="turmaId">Turma</label>
+                        <select id="turmaId" th:field="*{turmaId}" required>
+                            <option value="">Selecione a turma</option>
+                            <option th:each="t : ${turmas}" th:value="${t.id}" th:text="${t.nome}"></option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="diaSemana">Dia da semana</label>
+                        <select id="diaSemana" th:field="*{diaSemana}" required>
+                            <option value="">Selecione o dia</option>
+                            <option th:each="d : ${dias}" th:value="${d.name()}" th:text="${d.rotulo}"></option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="horaInicio">Hora de início</label>
+                        <input type="time" id="horaInicio" th:field="*{horaInicio}" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="horaFim">Hora de fim</label>
+                        <input type="time" id="horaFim" th:field="*{horaFim}" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="disciplina">Disciplina</label>
+                        <input type="text" id="disciplina" th:field="*{disciplina}" placeholder="Ex.: Matemática" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="professorId">Professor (opcional)</label>
+                        <select id="professorId" th:field="*{professorId}">
+                            <option value="">Sem professor definido</option>
+                            <option th:each="p : ${professores}" th:value="${p.id}"
+                                    th:text="${p.nome} + ' - ' + ${p.disciplina}"></option>
+                        </select>
+                    </div>
+
+
+                </div>
+
+                <div class="acoes">
+
+                    <a href="index.html" th:href="@{/horarios}" class="btn-secundario">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn-principal">
+                        Salvar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

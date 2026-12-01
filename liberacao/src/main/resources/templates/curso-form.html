@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Curso</title>
+
+    <link rel="stylesheet" href="style.css" th:href="@{/style.css}">
+    <link rel="stylesheet" href="listas.css" th:href="@{/listas.css}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" th:href="@{/}" class="btn-voltar">
+            ← Voltar para o menu
+        </a>
+
+        <header class="topo">
+            <h1>Cadastro de Curso</h1>
+            <p>Cursos integrados ao ensino médio</p>
+        </header>
+
+        <main class="card">
+
+            <div class="card-header">
+                <h2>Dados do Curso</h2>
+                <p>Todo curso pertence a um departamento.</p>
+            </div>
+
+            <div class="informacao mensagem-erro" th:if="${erro}" th:text="${erro}"></div>
+
+            <form id="formCurso" th:action="@{/cursos/salvar}" th:object="${curso}" method="post">
+
+                <input type="hidden" th:field="*{id}" th:if="${curso.id != null}">
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="nome">Nome do curso</label>
+                        <input type="text" id="nome" th:field="*{nome}" placeholder="Ex.: Técnico em Informática" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="departamentoId">Departamento</label>
+                        <select id="departamentoId" th:field="*{departamentoId}" required>
+                            <option value="">Selecione o departamento</option>
+                            <option th:each="d : ${departamentos}" th:value="${d.id}" th:text="${d.nome}"></option>
+                        </select>
+                    </div>
+
+
+                </div>
+
+                <div class="acoes">
+
+                    <a href="index.html" th:href="@{/cursos}" class="btn-secundario">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn-principal">
+                        Salvar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

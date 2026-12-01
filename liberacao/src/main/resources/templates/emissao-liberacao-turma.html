@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Liberação de Turma</title>
+
+    <link rel="stylesheet" href="style.css" th:href="@{/style.css}">
+    <link rel="stylesheet" href="listas.css" th:href="@{/listas.css}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" th:href="@{/}" class="btn-voltar">
+            ← Voltar para o menu
+        </a>
+
+        <header class="topo">
+            <h1>Liberação de Turma</h1>
+            <p>Saída antecipada da turma inteira</p>
+        </header>
+
+        <main class="card">
+
+            <div class="card-header">
+                <h2>Dados da Liberação da Turma</h2>
+                <p>Preencha as informações e anexe a justificativa comprovada.</p>
+            </div>
+
+            <div class="informacao mensagem-erro" th:if="${erro}" th:text="${erro}"></div>
+
+            <form id="formLiberacaoTurma" th:action="@{/liberacoes/turma/salvar}" th:object="${form}" method="post">
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="turmaId">Turma</label>
+                        <select id="turmaId" th:field="*{turmaId}" required>
+                            <option value="">Selecione a turma</option>
+                            <option th:each="t : ${turmas}" th:value="${t.id}" th:text="${t.nome}"></option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="atendenteId">Atendente da secretaria</label>
+                        <select id="atendenteId" th:field="*{atendenteId}" required>
+                            <option value="">Selecione o atendente</option>
+                            <option th:each="s : ${atendentes}" th:value="${s.id}"
+                                    th:text="${s.nome} + ' - ' + ${s.codigo}"></option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="dataEmissao">Data da emissão</label>
+                        <input type="date" id="dataEmissao" th:field="*{dataEmissao}" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="horarioSaida">Horário de saída</label>
+                        <input type="time" id="horarioSaida" th:field="*{horarioSaida}" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="categoria">Categoria</label>
+                        <select id="categoria" th:field="*{categoria}" required>
+                            <option value="">Selecione a categoria</option>
+                            <option th:each="c : ${categorias}" th:value="${c.name()}" th:text="${c.rotulo}"></option>
+                        </select>
+                    </div>
+
+                    <div class="campo campo-grande">
+                        <label for="comprovacao">Comprovação</label>
+                        <input type="text" id="comprovacao" th:field="*{comprovacao}" placeholder="Ex.: Atestado do professor, ofício nº 12/2026..." required>
+                    </div>
+
+                    <div class="campo campo-grande">
+                        <label for="motivo">Motivo da saída</label>
+                        <textarea id="motivo" th:field="*{motivo}" placeholder="Informe o motivo da saída antecipada da turma..." required></textarea>
+                    </div>
+
+
+                </div>
+
+                <div class="informacao">
+                    <strong>Importante:</strong>
+                    quando a categoria é "Ausência do professor", a liberação é autorizada pela secretaria e
+                    segue direto para a portaria. Nas demais, o professor ainda precisa autorizar.
+                </div>
+
+                <div class="acoes">
+
+                    <a href="index.html" th:href="@{/liberacoes}" class="btn-secundario">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn-principal">
+                        Emitir liberação da turma
+                    </button>
+
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

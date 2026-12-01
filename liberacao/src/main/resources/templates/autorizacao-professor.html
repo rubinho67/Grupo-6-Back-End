@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Autorização do Professor</title>
+
+    <link rel="stylesheet" href="style.css" th:href="@{/style.css}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" th:href="@{/professor/autorizacoes}" class="btn-voltar">
+            ← Voltar para a lista
+        </a>
+
+        <header class="topo">
+            <h1>Autorização do Professor</h1>
+            <p>Verificação e autorização da saída do aluno</p>
+        </header>
+
+        <main class="card">
+
+            <div class="card-header">
+                <h2>Documento de Liberação</h2>
+                <p>Confira os dados antes de autorizar.</p>
+            </div>
+
+            <div class="informacao" th:if="${erro}" th:text="${erro}" style="border-left-color:#c0392b;background:#fdecea;color:#7a1f16;"></div>
+
+            <div class="documento">
+
+                <h3 th:text="'Liberação nº ' + ${liberacao.numero}">Liberação nº DL-0001</h3>
+
+                <div class="documento-linha" th:if="${liberacao.aluno != null}">
+                    <strong>Matrícula:</strong>
+                    <span th:text="${liberacao.aluno?.matricula}">202600123</span>
+                </div>
+
+                <div class="documento-linha">
+                    <strong>Aluno:</strong>
+                    <span th:text="${liberacao.destinatario}">João da Silva</span>
+                </div>
+
+                <div class="documento-linha">
+                    <strong>Turma:</strong>
+                    <span th:text="${liberacao.turma.nome}">8º Ano A</span>
+                </div>
+
+                <div class="documento-linha">
+                    <strong>Motivo:</strong>
+                    <span th:text="${liberacao.motivo}">Saída antecipada</span>
+                </div>
+
+                <div class="documento-linha">
+                    <strong>Data:</strong>
+                    <span th:text="${#temporals.format(liberacao.dataEmissao, 'dd/MM/yyyy')}">06/10/2026</span>
+                </div>
+
+                <div class="documento-linha" th:if="${!aulasTexto.isEmpty()}">
+                    <strong>Aulas afetadas:</strong>
+                    <span th:text="${#strings.listJoin(aulasTexto, ' | ')}">10:00-10:50 · Matemática</span>
+                </div>
+
+                <div class="documento-linha" th:if="${liberacao.horarioSaida != null}">
+                    <strong>Horário de saída:</strong>
+                    <span th:text="${#temporals.format(liberacao.horarioSaida, 'HH:mm')}">10:00</span>
+                </div>
+
+                <div class="documento-linha">
+                    <strong>Status:</strong>
+
+                    <span
+                        id="status"
+                        class="status pendente"
+                        th:class="'status ' + ${liberacao.status.css}"
+                        th:text="${#strings.toUpperCase(liberacao.status.rotulo)}">
+                        PENDENTE
+                    </span>
+
+                </div>
+
+                <div class="assinatura">
+
+                    <p>
+                        <strong>Professor responsável:</strong>
+                        <span th:text="${liberacao.nomeProfessorResponsavel}">Prof. Carlos Mendes</span>
+                    </p>
+
+                    <p>
+                        <strong>Disciplina:</strong>
+                        <span th:text="${liberacao.disciplinaResponsavel}">Matemática</span>
+                    </p>
+
+                    <div class="linha-assinatura"></div>
+
+                    <p>
+                        Assinatura do professor
+                    </p>
+
+                </div>
+
+            </div>
+
+            <form method="post" th:if="${liberacao.aguardandoProfessor}">
+            <div class="acoes">
+
+                <button
+                    type="submit"
+                    class="btn-recusar"
+                    th:formaction="@{/liberacoes/{id}/professor/recusar(id=${liberacao.id})}">
+
+                    Recusar autorização
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-principal"
+                    th:formaction="@{/liberacoes/{id}/professor/autorizar(id=${liberacao.id})}">
+
+                    Autorizar saída
+
+                </button>
+
+            </div>
+            </form>
+
+            <div class="informacao" th:unless="${liberacao.aguardandoProfessor}">
+                <strong>Situação:</strong>
+                <span th:text="${liberacao.exigeProfessor} ? 'esta liberação não está mais aguardando o professor.' : 'esta liberação não exige autorização do professor (autorizada pela secretaria).'"></span>
+            </div>
+
+        </main>
+
+    </div>
+
+
+</body>
+
+</html>

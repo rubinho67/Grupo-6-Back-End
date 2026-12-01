@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emissão da Liberação</title>
+
+    <link rel="stylesheet" href="style.css" th:href="@{/style.css}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" th:href="@{/}" class="btn-voltar">
+            ← Voltar para o menu
+        </a>
+
+        <header class="topo">
+            <h1>Emissão da Liberação</h1>
+            <p>Emissão do documento para saída do aluno</p>
+        </header>
+
+        <main class="card">
+
+            <div class="card-header">
+                <h2>Dados da Liberação</h2>
+                <p>Preencha as informações necessárias para emitir a liberação.</p>
+            </div>
+
+            <div class="informacao" th:if="${erro}" th:text="${erro}" style="border-left-color:#c0392b;background:#fdecea;color:#7a1f16;"></div>
+
+            <form id="formLiberacao" th:action="@{/liberacoes/salvar}" th:object="${form}" method="post">
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="aluno">
+                            Aluno
+                        </label>
+
+                        <select id="aluno" th:field="*{alunoId}" required>
+                            <option value="">Selecione o aluno</option>
+                            <option th:each="a : ${alunos}" th:value="${a.id}"
+                                    th:text="${a.nome} + ' - ' + ${a.matricula}">
+                                João da Silva - 202600123
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="atendente">
+                            Atendente da secretaria
+                        </label>
+
+                        <select id="atendente" th:field="*{atendenteId}" required>
+                            <option value="">Selecione o atendente</option>
+                            <option th:each="s : ${atendentes}" th:value="${s.id}"
+                                    th:text="${s.nome} + ' - ' + ${s.codigo}">
+                                Ana Paula - SEC001
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="dataEmissao">
+                            Data da emissão
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dataEmissao" th:field="*{dataEmissao}"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="status">
+                            Status
+                        </label>
+
+                        <select id="status" th:field="*{status}">
+                            <option value="PENDENTE">
+                                Pendente
+                            </option>
+
+                            <option value="EM_ANALISE">
+                                Em análise
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="campo campo-grande">
+                        <label for="motivo">
+                            Motivo da saída
+                        </label>
+
+                        <textarea
+                            id="motivo" th:field="*{motivo}"
+                            placeholder="Informe o motivo da saída antecipada..."
+                            required
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="informacao">
+                    <strong>Importante:</strong>
+                    após a emissão, o documento deverá passar pela autorização do professor.
+                </div>
+
+                <div class="acoes">
+
+                    <a href="index.html" th:href="@{/liberacoes}" class="btn-secundario">
+                        Cancelar
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn-principal">
+                        Emitir liberação
+                    </button>
+
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${lista.titulo}">Lista</title>
+
+    <link rel="stylesheet" href="style.css" th:href="@{/style.css}">
+    <link rel="stylesheet" href="listas.css" th:href="@{/listas.css}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="index.html" th:href="@{/}" class="btn-voltar">
+            ← Voltar para o menu
+        </a>
+
+        <header class="topo">
+            <h1 th:text="${lista.titulo}">Título</h1>
+            <p th:text="${lista.subtitulo}">Subtítulo</p>
+        </header>
+
+        <main class="card">
+
+            <div class="card-header">
+                <h2 th:text="${lista.titulo}">Título</h2>
+                <p th:text="${lista.subtitulo}">Subtítulo</p>
+            </div>
+
+            <div class="informacao mensagem-ok" th:if="${mensagem}" th:text="${mensagem}"></div>
+            <div class="informacao mensagem-erro" th:if="${erro}" th:text="${erro}"></div>
+
+            <!-- Filtros opcionais (departamento, status, turma) -->
+            <form class="filtros" method="get" th:action="@{${lista.baseUrl}}"
+                  th:if="${lista.comFiltroDepartamento or lista.comFiltroStatus or lista.comFiltroTurma}">
+
+                <div class="campo" th:if="${lista.comFiltroDepartamento}">
+                    <label for="departamentoId">Departamento</label>
+                    <select id="departamentoId" name="departamentoId">
+                        <option value="">Todos</option>
+                        <option th:each="d : ${lista.departamentos}" th:value="${d.id}" th:text="${d.nome}"
+                                th:selected="${lista.departamentoId != null and lista.departamentoId == d.id}"></option>
+                    </select>
+                </div>
+
+                <div class="campo" th:if="${lista.comFiltroStatus}">
+                    <label for="status">Status</label>
+                    <select id="status" name="status">
+                        <option value="">Todos</option>
+                        <option th:each="s : ${lista.statuses}" th:value="${s.name()}" th:text="${s.rotulo}"
+                                th:selected="${lista.statusSelecionado == s.name()}"></option>
+                    </select>
+                </div>
+
+                <div class="campo" th:if="${lista.comFiltroTurma}">
+                    <label for="turmaId">Turma</label>
+                    <select id="turmaId" name="turmaId">
+                        <option value="">Todas</option>
+                        <option th:each="t : ${lista.turmas}" th:value="${t.id}" th:text="${t.nome}"
+                                th:selected="${lista.turmaId != null and lista.turmaId == t.id}"></option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-secundario">Filtrar</button>
+            </form>
+
+            <div class="informacao" th:if="${lista.linhas.isEmpty()}">
+                Nenhum registro encontrado.
+            </div>
+
+            <div class="tabela-wrapper" th:unless="${lista.linhas.isEmpty()}">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th th:each="c : ${lista.colunas}" th:text="${c}">Coluna</th>
+                            <th th:if="${lista.comStatus}">Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="l : ${lista.linhas}">
+                            <td th:each="v : ${l.valores}" th:text="${v}">valor</td>
+                            <td th:if="${lista.comStatus}">
+                                <span th:class="'status ' + ${l.statusCss}" th:text="${l.statusRotulo}">STATUS</span>
+                            </td>
+                            <td class="col-acoes">
+                                <th:block th:each="a : ${l.acoes}">
+                                    <a th:if="${!a.post}" th:href="@{${a.url}}" th:text="${a.rotulo}" class="link-acao">Ação</a>
+                                    <form th:if="${a.post}" method="post" th:action="@{${a.url}}" class="form-inline"
+                                          th:attr="data-confirmar=${a.confirmacao}">
+                                        <button type="submit" class="btn-link-perigo" th:text="${a.rotulo}">Excluir</button>
+                                    </form>
+                                </th:block>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="acoes" th:if="${lista.novoUrl != null}">
+                <a href="#" th:href="@{${lista.novoUrl}}" class="btn-principal" th:text="${lista.novoRotulo}">+ Novo</a>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        // pede confirmação antes de enviar formulários de exclusão
+        document.querySelectorAll("form[data-confirmar]").forEach(function (form) {
+            form.addEventListener("submit", function (event) {
+                if (!confirm(form.getAttribute("data-confirmar"))) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
